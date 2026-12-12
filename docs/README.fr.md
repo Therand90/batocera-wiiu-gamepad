@@ -4,7 +4,7 @@
 
 Transformez un téléphone ou une tablette Android en véritable second écran **Wii U GamePad pour Cemu sous Batocera 44**.
 
-> **État :** v0.2.0. Le runtime Batocera et l’intégration Moonlight WiiU sont prêts pour Batocera 44 / Wayland / LabWC. La configuration de référence a été validée de bout en bout et le placement multi-écrans est également couvert par des tests automatisés.
+> **État :** runtime candidat v0.3.0 ; client Android inchangé v0.2.0. Le runtime Batocera et l’intégration Moonlight WiiU sont prêts pour Batocera 44 / Wayland / LabWC. La configuration de référence a été validée de bout en bout et le placement multi-écrans est également couvert par des tests automatisés.
 
 ## Démonstration
 
@@ -75,7 +75,7 @@ wiiu.cemu_touchpad=1
 wiiu.cemu_gamepad=true
 ```
 
-Ces valeurs permettent d’activer l’intégration GamePad/tactile même sur une installation neuve de Batocera 44.
+L’installateur active le tactile et fournit la valeur GamePad uniquement si elle est absente. Depuis la v0.3.0, le service utilisateur Batocera `wiiu_gamepad_settings` restaure cette clé système manquante au démarrage, notamment après une mise à jour. Les valeurs explicites (`false`, `0` inclus) et les réglages par jeu sont conservés. Le hook Wii U vérifie également la clé ; si Batocera a déjà chargé sa configuration, il faut relancer le jeu une fois. Aucun changement de l’APK Android ou du binaire Sunshine n’est nécessaire.
 
 Si les identifiants de l’interface Web Sunshine sont oubliés, quittez d’abord la session Wii U puis réinitialisez-les avec :
 

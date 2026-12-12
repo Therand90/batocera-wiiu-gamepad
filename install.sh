@@ -7,6 +7,7 @@ ACTIVE='/userdata/system/wiiu-gamepad'
 BIN="$ACTIVE/bin"
 SUN="$ACTIVE/sunshine"
 HOOK='/userdata/system/scripts/wiiu-gamepad.sh'
+SERVICE='/userdata/system/services/wiiu_gamepad_settings'
 RC='/userdata/system/.config/labwc/rc.xml'
 CEMU='/userdata/system/configs/cemu/settings.xml'
 BATOCERA='/userdata/system/batocera.conf'
@@ -15,22 +16,23 @@ BACKUP="$ACTIVE/backups/install-$STAMP"
 
 [ "$(id -u)" -eq 0 ] || { echo 'ERREUR : lancer cet installateur en root sous Batocera.' >&2; exit 1; }
 
-for cmd in python3 pactl wlr-randr wtype labwc batocera-resolution; do
+for cmd in python3 pactl wlr-randr wtype labwc batocera-resolution batocera-settings-set batocera-services; do
     command -v "$cmd" >/dev/null 2>&1 || { echo "ERREUR : commande requise absente : $cmd" >&2; exit 1; }
 done
 
 echo '===== Batocera Wii U GamePad - installation ====='
-mkdir -p "$BIN" "$SUN" "$ACTIVE/logs" "$ACTIVE/backups" /userdata/system/scripts
+mkdir -p "$BIN" "$SUN" "$ACTIVE/logs" "$ACTIVE/backups" /userdata/system/scripts /userdata/system/services
 mkdir -p "$BACKUP"
 
 [ -f "$RC" ]       && cp -a "$RC" "$BACKUP/rc.xml"
 [ -f "$CEMU" ]     && cp -a "$CEMU" "$BACKUP/settings.xml"
 [ -f "$BATOCERA" ] && cp -a "$BATOCERA" "$BACKUP/batocera.conf"
 [ -f "$HOOK" ]     && cp -a "$HOOK" "$BACKUP/wiiu-gamepad.sh"
+[ -f "$SERVICE" ]  && cp -a "$SERVICE" "$BACKUP/wiiu_gamepad_settings"
 echo "Backup pré-installation : $BACKUP"
 
-cp -f "$FILES/bin/"*.sh "$BIN/"
-chmod +x "$BIN/"*.sh
+cp -f "$FILES/bin/"*.sh "$FILES/bin/"*.py "$BIN/"
+chmod +x "$BIN/"*.sh "$BIN/"*.py
 cp -f "$FILES/hook/wiiu-gamepad.sh" "$HOOK"
 chmod +x "$HOOK"
 cp -f "$FILES/sunshine/sunshine.conf" "$SUN/sunshine.conf"
@@ -45,25 +47,8 @@ if [ ! -x "$SUN/Sunshine-NoCursor.AppImage" ]; then
 fi
 chmod +x "$SUN/Sunshine-NoCursor.AppImage"
 
-python3 <<'PY'
-from pathlib import Path
-p = Path('/userdata/system/batocera.conf')
-desired = {
-    'wiiu.cemu_touchpad': '1',
-    'wiiu.cemu_gamepad': 'true',
-}
-lines = p.read_text().splitlines() if p.exists() else []
-out = []
-for line in lines:
-    key = line.split('=', 1)[0].strip() if '=' in line else ''
-    if key not in desired:
-        out.append(line)
-if out and out[-1] != '':
-    out.append('')
-for key, value in desired.items():
-    out.append(f'{key}={value}')
-p.write_text('\n'.join(out) + '\n')
-PY
+batocera-settings-set wiiu.cemu_touchpad 1
+python3 "$BIN/ensure_settings.py"
 
 "$BIN/configure.sh"
 "$BIN/ensure-labwc.sh"
@@ -75,6 +60,11 @@ import xml.etree.ElementTree as ET
 ET.parse('/userdata/system/.config/labwc/rc.xml')
 print('LabWC XML : OK')
 PY
+
+cp -f "$FILES/service/wiiu_gamepad_settings" "$SERVICE"
+chmod +x "$SERVICE"
+bash -n "$SERVICE"
+batocera-services enable wiiu_gamepad_settings
 
 echo
 echo 'Installation terminée.'

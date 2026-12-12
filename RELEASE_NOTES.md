@@ -1,3 +1,14 @@
+# v0.3.0 (runtime candidate)
+
+- Restore a missing `wiiu.cemu_gamepad=true` through Batocera's native settings writer at boot, with a Wii U launch fallback.
+- Preserve explicit system values and per-game overrides. If the launcher already loaded settings, the fallback takes effect on the next launch.
+- Install and remove the one-shot user service through Batocera's service manager.
+- Install the Python runtime helpers along with the shell scripts.
+- Add automated tests for missing, explicit and repeated settings repair.
+- No changes to Sunshine NoCursor, Moonlight WiiU Android v0.2.0, audio routing, touch mapping, or gyro support.
+
+Reference-device upgrade, reboot and game tests are required before public release.
+
 # v0.2.0
 
 First public release of **Batocera Wii U GamePad**.

@@ -8,6 +8,8 @@ RC='/userdata/system/.config/labwc/rc.xml'
 [ "$(id -u)" -eq 0 ] || { echo 'ERREUR : lancer en root.' >&2; exit 1; }
 
 [ -x "$ACTIVE/bin/session-stop.sh" ] && "$ACTIVE/bin/session-stop.sh" || true
+batocera-services disable wiiu_gamepad_settings
+rm -f /userdata/system/services/wiiu_gamepad_settings
 rm -f "$HOOK"
 
 if [ -f "$RC" ]; then

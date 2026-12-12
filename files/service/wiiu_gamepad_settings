@@ -1,0 +1,14 @@
+#!/bin/bash
+# One-shot settings repair, not a resident daemon.
+BASE='/userdata/system/wiiu-gamepad'
+case "${1:-}" in
+    start)
+        mkdir -p "$BASE/logs" || exit 1
+        python3 "$BASE/bin/ensure_settings.py" >>"$BASE/logs/settings.log" 2>&1
+        ;;
+    stop) exit 0 ;;
+    status)
+        grep -E '^[[:space:]]*wiiu[.]cemu_gamepad[[:space:]]*=' /userdata/system/batocera.conf
+        ;;
+    *) exit 1 ;;
+esac
