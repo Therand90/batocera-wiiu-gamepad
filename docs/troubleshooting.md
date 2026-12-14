@@ -104,3 +104,23 @@ For ZombiU specifically, use a Cemu revision that contains upstream PR #2099
 Do not replace the Python detached runner with a simple `setsid`/`setsid -f`. The Python
 `start_new_session=True` behavior is deliberate and was validated to avoid keeping Batocera's
 launcher blocked.
+
+## v0.4.0 installer or optional features
+
+The complete package requires the Batocera 45 Python Cemu launcher, x86_64 and Wayland/LabWC. Close Cemu and Dolphin before installing, changing options or uninstalling. If the file manager cannot execute **Install WiiU GamePad.sh**, run `bash install.sh` from the extracted folder as root. The local launcher writes diagnostics to `/userdata/system/wiiu-gamepad-installer-launch.log`.
+
+After changing optional features in F1 → WiiU GamePad, restart EmulationStation. The project refuses to overwrite an unrelated custom Wii U system definition. Do not edit the stock launcher or /usr to work around this.
+
+### No physical motion controls
+
+Enable automatic motion in the updater and connect a controller exposing both accelerometer and gyroscope to SDL before launching. The controller must be assigned to the emulated GamePad. Phone/tablet motion is not supported. See `/userdata/system/wiiu-gamepad/logs/motion.log`.
+
+### Wii Remotes / DolphinBar
+
+Enable the extra, select DolphinBar mode 4, pair and power on the remotes, and attach the required accessories before launch. The same motion log shows detection, accessory types and player assignments. An empty USB interface is not necessarily a connected remote. A missing status response or unexpected native HID device can prevent assignment; close the game and retry after checking the hardware.
+
+MotionPlus detection is not equivalent to fully working Cemu MotionPlus emulation. See [#1717](https://github.com/cemu-project/Cemu/issues/1717) and [#1716](https://github.com/cemu-project/Cemu/issues/1716) for the known Nintendo Land limitations. IR5 is active; experimental advanced stabilization is deferred.
+
+### No newer stable release
+
+The updater intentionally ignores prereleases. A candidate may therefore show no available update until a newer stable release is published with the expected ZIP and checksum.

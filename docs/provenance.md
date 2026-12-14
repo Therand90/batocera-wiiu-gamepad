@@ -126,3 +126,9 @@ The source change was intentionally tiny:
 
 No Sunshine pairing state, credentials, private certificates, Wii U RPL files, or other
 proprietary Wii U system files belong in release archives.
+
+## v0.4.0 candidate assembly
+
+The rc.6 full package uses the v0.3.0 core files pinned to commit `5e235bc6d9449f579e3972efcfe9cbe87768cc1d` and the existing verified Sunshine and Moonlight v0.2.0 release binaries. No Android re-signing or Sunshine rebuild is required.
+
+The optional DolphinBar component uses a private SDL 3.4.14 build with the Batocera patches from 19c6935e0f and HIDAPI enabled (HIDAPI joystick and libusb disabled). Its recorded SHA-256 is `9cc5c59fefcc4ae44fcc6ee82fedb73b822e0adee2c36c468286fb0186b6ae73`. The IR5 library SHA-256 is `a6fd522569b1baac7216f3eac67d885e0909802aa753058c86b2b9f2f606dcda`. The final release still requires integration of the source/build recipe and third-party notices for reproducible distribution. The experimental advanced IR filter is not active in rc.6.

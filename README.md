@@ -1,189 +1,76 @@
 # Batocera Wii U GamePad
 
-[🇫🇷 Documentation française](docs/README.fr.md)
+[Documentation française](docs/README.fr.md)
 
-Turn an Android phone or tablet into a practical second-screen Wii U GamePad for **Cemu on Batocera 44**.
+Turn an Android phone or tablet into a second-screen Wii U GamePad for Cemu, with direct touch, separate audio and automatic Sunshine/Moonlight streaming.
 
-> **Status:** v0.3.0 runtime candidate; Android client remains v0.2.0. The Batocera runtime and Moonlight WiiU integration are release-ready for Batocera 44 / Wayland / LabWC. The reference setup was validated end-to-end; multi-monitor placement is additionally covered by automated tests.
+> **v0.4.0 preparation:** the complete rc.6 package has been tested on the reference Batocera 45 development system. This branch is preparing the next release; the stable release is not published yet. The Android client remains v0.2.0.
 
 ## Demo
 
-[▶ Watch the 45-second Wii U GamePad demo on YouTube](https://youtu.be/xEgMME6IQfo)
+[Watch the 45-second demo on YouTube](https://youtu.be/xEgMME6IQfo) · [Original MP4](media/gamepad-demo.mp4)
 
-[Download/watch the original MP4](media/gamepad-demo.mp4)
-
-The demo was recorded on the validated Batocera 44 setup and shows the real TV + Android GamePad workflow in operation.
+The demo shows the original Batocera 44 setup. The v0.4.0 package targets Batocera 45 (x86_64, Wayland/LabWC) with the Python `batocera-launch` Cemu hook. Compatibility with other builds is not guaranteed. For Batocera 44, use the earlier compatible release.
 
 ## What it does
 
-The project creates a dedicated `WIIU-GAMEPAD` virtual output, moves Cemu's **GamePad View** to it, streams that output to Android through Sunshine/Moonlight, maps the Android virtual touchscreen back to that output, and keeps TV and GamePad audio separated.
+- Virtual 854×480 GamePad screen, automatically placed beside the physical displays.
+- Direct Android touch mapped to the GamePad only; separate TV and GamePad audio.
+- Sunshine NoCursor starts and stops with Wii U games.
+- Optional automatic motion controls for compatible physical controllers.
+- Optional native Wii Remote support through a Mayflash DolphinBar in mode 4.
+- Permanent installer/updater in Applications (F1), with bilingual French/English prompts.
 
-```text
-Cemu GamePad View
-      │
-      ▼
-WIIU-GAMEPAD (854x480)
-      │
-      ▼
-Sunshine (Wayland capture)
-      │
-      ▼
-Moonlight WiiU on Android
+## Installation
 
-Cemu TV audio ───────────────► TV / HDMI
-Cemu GamePad audio ──────────► WIIU_GAMEPAD_AUDIO ─► Moonlight
-```
+1. Download the complete release ZIP from [Releases](https://github.com/Therand90/batocera-wiiu-gamepad/releases) (not GitHub's automatic source ZIP). For v0.4.0, use the corresponding release once available.
+2. Extract it to a writable folder on Batocera. Verify the ZIP SHA-256 using the accompanying checksum if possible.
+3. Close Cemu and Dolphin. Press **F1**, open the extracted folder and execute **Install WiiU GamePad.sh**. SSH is not required. Alternatively, run `bash install.sh` from the extracted folder as root.
+4. Choose the optional features with `y/n`. Enter keeps the displayed default; `o` is also accepted.
+5. Restart EmulationStation or reboot Batocera.
+6. Install the project-specific **Moonlight WiiU** APK from the release's `android/` directory on the Android device.
 
-The physical controls can remain on a local controller connected to Batocera. The Android device provides the second display and touchscreen; a phone/tablet-to-controller mount is optional.
+The full package includes Sunshine NoCursor and the production-signed Moonlight WiiU APK. After installation and saving or installing the APK, the extracted folder can be deleted. No Android app update is needed if the same v0.2.0 production APK is already installed.
 
-## Quick start
+### Optional features
 
-1. Extract the Batocera release ZIP on the Batocera machine.
-2. Run:
+| Option | Behavior |
+| --- | --- |
+| Automatic motion controls | Enables motion on the physical SDL controller assigned to the emulated GamePad when both accelerometer and gyroscope are available. Enabled by default on a fresh install. |
+| Wiimote / DolphinBar extra | Detects powered-on Wii Remotes and attached accessories before launching Cemu; assigns free player slots after the GamePad, sets IR sensitivity level 5 and enables rumble in generated profiles. Disabled by default on a fresh install. |
 
-   ```bash
-   bash install.sh
-   ```
+Both choices are independent and can be changed later. With both disabled, the custom Cemu launch override is removed. No phone gyroscope or synthetic motion fallback is provided. Other controller models are supported only if SDL exposes both required sensors; DualSense is the reference-tested model.
 
-3. Install the bundled **Moonlight WiiU** APK on the Android phone/tablet.
-4. Put the Android device and Batocera machine on the same local network.
-5. Launch a Wii U game from EmulationStation.
-6. Wait for Cemu to start. Sunshine NoCursor starts automatically only during the Wii U session.
-7. Open Moonlight WiiU and select the Batocera host.
-8. If automatic host discovery fails, press **+** in Moonlight and enter the Batocera machine's local IPv4 address only.
-9. Moonlight displays a four-digit PIN.
-10. Open Sunshine's Web UI at:
+For the Wiimote extra, select **DolphinBar mode 4**, pair and switch on the remotes, and attach only the accessories required by the game before launch. The extra detects Nunchuk and MotionPlus identifiers, but **native MotionPlus gameplay is limited by Cemu** ([#1717](https://github.com/cemu-project/Cemu/issues/1717)); Metroid Blast aiming has a related known issue ([#1716](https://github.com/cemu-project/Cemu/issues/1716)). Advanced IR stabilization is not included in the active runtime. Hot-plugging accessories or remotes during gameplay is not a supported workflow. Only the DolphinBar setup has been tested; mixed native HID/Bluetooth Wii Remote setups are not guaranteed.
 
-    ```text
-    https://<BATOCERA-IP>:47990
-    ```
+## First connection
 
-11. On a **fresh installation**, Sunshine asks you to create the Web UI username/password. The
-    release does not ship default credentials. On upgrades, sign in with the existing credentials.
-12. Open **PIN Pairing**, enter Moonlight's PIN, and confirm.
-13. Connect from Moonlight and use the Android device as the Wii U GamePad display/touchscreen.
+1. Put both devices on the same local network.
+2. Launch a Wii U game in EmulationStation; wait for Cemu and Sunshine to start.
+3. Open Moonlight WiiU and select Batocera. If discovery fails, press **+** and enter its local IPv4 address only.
+4. Moonlight displays a four-digit PIN. Open Sunshine's Web UI at `https://<BATOCERA-IP>:47990` on your local network.
+5. Create Web UI credentials on first use (no default account is provided), or use existing credentials on an upgrade. Enter the PIN under **PIN Pairing** and connect.
 
-After the Batocera installation is complete **and the bundled Moonlight WiiU APK has been installed or copied to the Android device**, the extracted release directory can safely be deleted. The installed runtime lives under `/userdata/system/wiiu-gamepad` with its Batocera hook under `/userdata/system/scripts/wiiu-gamepad.sh`.
+See [pairing](docs/pairing.md) and [Android settings](docs/android.md). Keep the 854×480 / 60 FPS profile; bitrate and fullscreen can be adjusted as needed. The fixed anti-gesture bezel is intentional.
 
-### Batocera / Cemu options
+## Updates, options and removal
 
-No manual change in Batocera's Wii U emulator options is required when using the installer. It automatically enables the two Cemu/GamePad settings required by this project in `/userdata/system/batocera.conf`:
+Open **Applications (F1) → WiiU GamePad**:
 
-```text
-wiiu.cemu_touchpad=1
-wiiu.cemu_gamepad=true
-```
+- **Check for stable update**: looks for a newer stable GitHub release, downloads the named ZIP and checksum, verifies SHA-256, preserves selected options and removes its temporary downloads. Prereleases are not offered.
+- **Change optional features**: change either choice without downloading an update; restart EmulationStation afterwards.
+- **Uninstall**: closes the integration, removes the project-owned launcher override, hook, service, LabWC rules and shortcut, and moves the runtime to a backup directory. Close emulators first, then restart Batocera. Cemu/Batocera preferences and Android data are not reset. No game files or saves are removed. A new Sunshine pairing may be necessary after reinstalling.
 
-The installer sets the touchscreen option and supplies the GamePad default only if missing. Since v0.3.0, the one-shot `wiiu_gamepad_settings` Batocera user service restores a missing system GamePad key at boot (including after a system update). Explicit values, including `false` or `0`, and per-game overrides are preserved. The Wii U launch hook also checks for a missing key; if Batocera has already loaded the configuration, relaunch the game once. Disable the service and remove the integration with `uninstall.sh` if no longer needed. No Android or Sunshine binary update is required.
+The runtime lives in `/userdata/system/wiiu-gamepad`; the Wii U hook is under `/userdata/system/scripts`. Upgrades preserve existing Sunshine pairing files, certificates and credentials. Do not share these private files. The updater is also accessible via `/usr/bin/python /userdata/system/wiiu-gamepad/updater.py`.
 
-If the Sunshine Web UI credentials are forgotten, stop the Wii U session and reset them with:
+## Notes and support
 
-```bash
-/userdata/system/wiiu-gamepad/sunshine/Sunshine-NoCursor.AppImage \
-  --creds NEW_USERNAME NEW_PASSWORD
-```
+The installer enables Wii U touch and supplies the GamePad setting if missing. The boot service and launch hook restore a missing `wiiu.cemu_gamepad=true`; explicit values and per-game overrides are preserved. Optional features use the Batocera 45 launcher and user configuration only, without modifying `/usr`. If a future Batocera build changes the launcher, compatibility must be rechecked.
 
-See [docs/pairing.md](docs/pairing.md) for the complete pairing procedure and [docs/android.md](docs/android.md) for Moonlight settings.
+Cemu PR [#2099](https://github.com/cemu-project/Cemu/pull/2099) fixes the DRC audio mix issue identified during ZombiU testing. Use a Cemu build containing that fix.
 
-## Recommended Moonlight settings
+[Architecture](docs/architecture.md) · [Troubleshooting](docs/troubleshooting.md) · [Tested configurations](docs/tested.md) · [Build provenance](docs/provenance.md)
 
-The client automatically applies the normal Wii U profile:
+## License and privacy
 
-- **854x480**
-- **60 FPS**
-- host audio enabled
-- touchscreen-as-trackpad disabled
-- stretch disabled
-- automatic bitrate
-
-Optional user adjustments:
-
-- **Fullscreen:** may be enabled in Moonlight settings and was validated during development.
-- **Bitrate:** may be raised on a strong connection for image quality or lowered if Wi-Fi causes stutter/latency.
-- Keep **854x480 / 60 FPS** unless there is a specific reason to change it; higher stream resolutions do not add real GamePad detail.
-
-Moonlight WiiU keeps a fixed anti-gesture bezel around the video:
-
-- 16 dp left/right
-- 24 dp top/bottom
-
-This was chosen to reduce accidental Android edge gestures without wasting excessive screen area.
-
-## Validated behavior
-
-The reference setup has been validated with:
-
-- Batocera 44, x86_64, Wayland + LabWC
-- Cemu Linux
-- virtual GamePad output at 854x480
-- Android touchscreen mapped only to the GamePad output
-- separate TV / GamePad audio routing
-- local DualSense controls
-- Sunshine capture with the cursor excluded from the GamePad stream
-- Moonlight streaming at ~60 FPS
-- automatic start/stop with Batocera's Wii U game hooks
-- automatic cleanup when returning to EmulationStation
-- manual Moonlight host entry when LAN auto-discovery is unavailable
-- Sunshine Web UI pairing from an Android browser
-- Moonlight fullscreen with the fixed anti-gesture bezel
-- production Android build/signing pipeline with certificate verification
-
-## Cemu DRC audio fix
-
-During development with **ZombiU**, a Cemu DRC audio bug was identified and fixed upstream:
-
-- Cemu PR: https://github.com/cemu-project/Cemu/pull/2099
-- Fix: `sndcore: Fix DRC device mix mask indexing`
-
-The fix restores DRC/GamePad audio that could otherwise disappear, including the Prepper voice and sonar/ping audio in ZombiU.
-
-Batocera 44 initially shipped a Cemu revision from September 10, 2026, which predates that upstream fix. A sufficiently recent Cemu build is therefore recommended.
-
-## Repository layout
-
-```text
-files/bin/             Batocera runtime scripts
-files/hook/            Batocera gameStart/gameStop hook
-files/sunshine/        Sunshine configuration template
-install.sh             Installer used by release ZIPs
-uninstall.sh           Conservative uninstaller
-tools/audit.sh         Safe diagnostic collector
-docs/architecture.md   Runtime design
-docs/pairing.md        Sunshine/Moonlight first pairing
-docs/android.md        Android/Moonlight settings
-docs/troubleshooting.md
-media/gamepad-demo.mp4 Real-hardware demo
-```
-
-## Installer behavior
-
-The installer is designed to:
-
-- back up files before changing them;
-- modify only the Wii U options it needs in `batocera.conf`;
-- inject only the required LabWC rules;
-- configure Cemu's TV/GamePad audio devices without replacing the whole Cemu config;
-- auto-detect the current TV audio sink and physical display layout;
-- place the virtual GamePad after the right-most active monitor, including scaled/rotated multi-monitor layouts;
-- automatically populate Sunshine's local Web UI CSRF origins from the machine's active IPv4 addresses;
-- preserve Sunshine pairing, certificates and credentials on upgrades;
-- never use `/userdata/workspace` on an end-user installation.
-
-## Privacy and proprietary files
-
-This project does **not** distribute:
-
-- Sunshine pairing state or credentials;
-- private certificates/keys;
-- `apps.json` from a user's Sunshine profile;
-- Wii U system libraries (`*.rpl`) or other proprietary Wii U files.
-
-Do not add those files to issues, commits or release archives.
-
-## Android client
-
-A dedicated Moonlight Android build named **Moonlight WiiU** provides direct touch input and an automatic Wii U profile. It streams at the GamePad's native 854x480/60 and scales locally to the phone/tablet display. A validated fixed 16 dp left/right and 24 dp top/bottom safe bezel reduces accidental Android edge gestures without oversized fullscreen borders. The corresponding source patch and reproducible build workflow are included in this repository.
-
-## License
-
-Project integration code is released under GPL-3.0. Third-party projects such as Sunshine and Moonlight retain their own copyright notices and GPL licensing.
+Project integration code is GPL-3.0. Sunshine, Moonlight and SDL retain their own licenses and copyright notices. No Sunshine credentials, private signing keys, pairing state, Wii U system libraries or proprietary game files are distributed.

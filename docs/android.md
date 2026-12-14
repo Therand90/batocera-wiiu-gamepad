@@ -2,6 +2,8 @@
 
 The Wii U client is a dedicated Moonlight Android build branded **Moonlight WiiU**.
 
+Install the production-signed project-specific APK from the complete release's `android/` directory. The v0.4.0 runtime retains the Android v0.2.0 client. If already installed, no new APK is needed. Android motion sensors are not used; the optional automatic gyro feature applies to compatible physical controllers connected to Batocera.
+
 See [pairing.md](pairing.md) for the complete first-pairing procedure.
 
 ## Automatic Wii U profile

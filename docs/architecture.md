@@ -62,3 +62,15 @@ The audio guard identifies Cemu sink inputs and continuously keeps them on their
 The runtime keeps Sunshine's Web UI LAN-scoped and automatically writes the machine's active
 IPv4 origins to `csrf_allowed_origins`. This allows pairing from a browser on the local network
 without hard-coding a machine-specific IP into the release package.
+
+## Optional Cemu integration (v0.4.0)
+
+The installed `options.json` holds independent gyro and Wiimote choices. When either is enabled, the project creates a Wii U-only EmulationStation override in the user configuration, based on the stock Batocera 45 system definition. The custom Python launcher wraps Cemu's `before_run` hook, after Batocera has generated controller profiles. It falls back to the original launcher if the module cannot be imported. Disabling both options removes the owned override; unrelated custom Wii U definitions are not overwritten.
+
+The motion probe uses system SDL3, matching the UUID of the physical SDL controller already assigned to the emulated GamePad. It enables motion only when both sensors can be enabled. It does not consume Android motion data.
+
+The separate Wiimote extra checks for a mode-4 DolphinBar and queries HID status and accessory registers in a bounded subprocess. It adds native Wiimote profiles to free slots after the GamePad, preserving existing profiles. The private HIDAPI-enabled SDL3 and IR5 library are preloaded into Cemu only when the extra is enabled and remotes are detected. The advanced IR filter is not loaded. Native MotionPlus support in Cemu itself is incomplete.
+
+## Installer and updater (v0.4.0)
+
+The permanent F1 shortcut opens the bilingual terminal menu. Options persist across upgrades. The updater fetches the latest stable release metadata and validates the expected ZIP and matching SHA-256 file before installing. Uninstall removes owned integration files and moves the runtime into a backup directory rather than deleting game data or resetting emulator preferences.

@@ -1,3 +1,15 @@
+# v0.4.0 (release preparation — rc.6 tested)
+
+- Full offline installation package assembled from verified existing Sunshine and signed Android binaries and the v0.3.0 core runtime.
+- Bilingual fullscreen terminal installer, local F1 launch, explanatory optional-feature prompts and installation-folder cleanup instructions.
+- Persistent WiiU GamePad shortcut with stable release lookup, SHA-256 verification, option changes and conservative uninstall with backup.
+- Independent, optional SDL motion auto-detection and DolphinBar integration; no system files under /usr modified.
+- Automatic Wiimote count and accessory detection before Cemu, assignment to free player slots, IR level 5 and rumble enabled in profiles.
+- Targets Batocera 45's Python launcher on the reference x86_64 Wayland/LabWC setup.
+- Moonlight WiiU remains v0.2.0; Sunshine NoCursor is unchanged.
+- Native MotionPlus gameplay is incomplete in Cemu; advanced IR stabilization and Android motion are not shipped as active features.
+- The reference user reported successful complete rc.6 testing. Final source integration, distribution build provenance and release publication remain pending.
+
 # v0.3.0 (runtime candidate)
 
 - Restore a missing `wiiu.cemu_gamepad=true` through Batocera's native settings writer at boot, with a Wii U launch fallback.

@@ -1,6 +1,10 @@
 # Tested configuration
 
-## Batocera
+## v0.4.0 reference test
+
+The complete rc.6 package was reported working after the reference user's uninstall/reinstall test on Batocera **45-dev-19c6935e0f**, image 2026-12-13 14:05, kernel 7.3.5, x86_64, Wayland/LabWC, Ryzen 7 8745HS/Radeon 780M and a 1920×1080 display. Earlier development tests confirmed physical DualSense motion via SDL, DolphinBar mode 4, one/two powered-on Wiimotes, automatic assignments, Nunchuk operation and combined MotionPlus/Nunchuk identification. Nintendo Land MotionPlus gameplay did not work; the existing Cemu limitations remain. Rumble is enabled in the generated profiles, but the prior logs alone do not prove physical vibration. Other controller models, mixed native Wii Remote configurations and a live upgrade to a future published stable release are not independently validated.
+
+## Historical Batocera 44 validation
 
 Validated on:
 
@@ -74,7 +78,7 @@ Validated behavior includes:
 
 ## Known limitation
 
-Batocera 44 currently ships Cemu commit:
+The original validated Batocera 44 image shipped Cemu commit:
 
 ```text
 3310f3b8b184d64a62b89fd59088c799432badf5
