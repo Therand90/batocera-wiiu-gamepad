@@ -1,4 +1,4 @@
-# v0.4.0 (release preparation — rc.6 tested)
+# v0.4.0
 
 - Full offline installation package assembled from verified existing Sunshine and signed Android binaries and the v0.3.0 core runtime.
 - Bilingual fullscreen terminal installer, local F1 launch, explanatory optional-feature prompts and installation-folder cleanup instructions.
@@ -8,7 +8,7 @@
 - Targets Batocera 45's Python launcher on the reference x86_64 Wayland/LabWC setup.
 - Moonlight WiiU remains v0.2.0; Sunshine NoCursor is unchanged.
 - Native MotionPlus gameplay is incomplete in Cemu; advanced IR stabilization and Android motion are not shipped as active features.
-- The reference user reported successful complete rc.6 testing. Final source integration, distribution build provenance and release publication remain pending.
+- The complete rc.6 package was tested on the reference system. The final package retains the tested runtime and verified binaries, with version and ZIP execution-permission fixes.
 
 # v0.3.0 (runtime candidate)
 

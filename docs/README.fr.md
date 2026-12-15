@@ -4,7 +4,7 @@
 
 Transformez un téléphone ou une tablette Android en second écran Wii U GamePad pour Cemu, avec tactile direct, audio séparé et streaming automatique via Sunshine/Moonlight.
 
-> **Préparation de la v0.4.0 :** le paquet complet rc.6 a été testé sur la configuration de référence Batocera 45 en développement. Cette branche prépare la prochaine release ; la version stable n'est pas encore publiée. Le client Android reste en v0.2.0.
+> **v0.4.0 :** le paquet complet est basé sur la rc.6, testée sur la configuration de référence Batocera 45 en développement. Le client Android reste en v0.2.0.
 
 ## Démonstration
 
@@ -23,7 +23,7 @@ La vidéo montre la configuration d'origine sous Batocera 44. Le paquet v0.4.0 c
 
 ## Installation
 
-1. Téléchargez le ZIP complet depuis les [releases GitHub](https://github.com/Therand90/batocera-wiiu-gamepad/releases), et non l'archive source automatique de GitHub. Pour la v0.4.0, utilisez la release correspondante lorsqu'elle sera publiée.
+1. Téléchargez le ZIP complet depuis les [releases GitHub](https://github.com/Therand90/batocera-wiiu-gamepad/releases), et non l'archive source automatique de GitHub. Sélectionnez le ZIP complet v0.4.0.
 2. Décompressez-le dans un dossier accessible en écriture sur Batocera. Si possible, vérifiez le SHA-256 du ZIP à l'aide du fichier de contrôle fourni.
 3. Fermez Cemu et Dolphin. Appuyez sur **F1**, ouvrez le dossier extrait et exécutez **Install WiiU GamePad.sh**. Aucun accès SSH n'est nécessaire. En alternative, lancez `bash install.sh` en root depuis ce dossier.
 4. Choisissez les fonctionnalités facultatives avec `y/n`. Entrée conserve le choix proposé ; `o` est également accepté.

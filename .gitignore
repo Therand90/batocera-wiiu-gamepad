@@ -24,3 +24,11 @@ backups/
 *.pfx
 release-signing/
 
+
+# v0.4.0 build inputs and generated outputs
+/vendor/
+/dist/
+__pycache__/
+*.pyc
+*.so
+*.so.*
