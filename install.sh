@@ -1,7 +1,6 @@
 #!/bin/bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-ACTIVE=/userdata/system/wiiu-gamepad
 [ "$(id -u)" = 0 ] || { echo 'Exécuter en root / Run as root.' >&2; exit 1; }
 if pidof cemu >/dev/null 2>&1 || pidof dolphin-emu >/dev/null 2>&1; then
     echo 'Fermez Cemu et Dolphin / Close Cemu and Dolphin first.' >&2; exit 1

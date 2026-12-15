@@ -41,7 +41,7 @@ case "$WII" in on|off) ;; *) echo 'Invalid Wiimote option' >&2; exit 1;; esac
 rollback() {
     echo "Échec de l’installation / Installation failed. Restoring snapshot $BACKUP" >&2
     for name in motion extras/wiimote options.json integration.py updater.py ui.py open-updater.sh wiiu-gamepad.png wiiu-gamepad.svg uninstall.sh VERSION; do
-        rm -rf -- "$ACTIVE/$name"
+        rm -rf -- "${ACTIVE:?}/$name"
         if [ -e "$BACKUP/$name" ]; then mkdir -p "$ACTIVE/$(dirname "$name")"; cp -a "$BACKUP/$name" "$ACTIVE/$name"; fi
     done
     for name in es_systems_wiiu_gamepad.cfg es_systems_wiiu_motion_test.cfg; do
